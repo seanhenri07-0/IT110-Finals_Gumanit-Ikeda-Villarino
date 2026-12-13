@@ -12,7 +12,7 @@ Sino Ang Bagyo helps families prepare for, stay safe during and recover from typ
 
 - Has three stages: Before, During and After a typhoon
 - Weather forecast and river outlook for saved places
-- Go-bag checlist, family plan and notes (create, view, edit, delete)
+- Go-bag checklist, family plan and notes (create, view, edit, delete)
 - Cached forecasts with a fallback when the API is unavailable
 - Desktop and mobile layouts
 
@@ -40,12 +40,12 @@ Sino Ang Bagyo helps families prepare for, stay safe during and recover from typ
     ```bash
     cp .env.example .env
     ```
-4. Create a PostgreSQL database named `handatayo`, then update `.env`:
+4. Create a PostgreSQL database named `SinoAngBagyo`, then update `.env`:
     ```env
     DB_CONNECTION=pgsql
     DB_HOST=127.0.0.1
     DB_PORT=5432
-    DB_DATABASE=handatayo
+    DB_DATABASE=SinoAngBagyo
     DB_USERNAME=postgres
     DB_PASSWORD=your_password
     ```
