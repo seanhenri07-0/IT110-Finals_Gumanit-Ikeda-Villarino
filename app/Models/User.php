@@ -13,6 +13,7 @@ use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -49,4 +50,13 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             /* @end-chisel-2fa */
         ];
     }
+        public function savedLocations(): HasMany
+{
+    return $this->hasMany(SavedLocation::class);
+}
+
+public function goBagItems(): HasMany
+{
+    return $this->hasMany(GoBagItem::class);
+}
 }
