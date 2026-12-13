@@ -5,15 +5,17 @@ use App\Models\SavedLocation;
 use App\Services\OpenMeteoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\StoreLocationRequest;
 
 class LocationController extends Controller
 {
     public function index()
     {
         $locations = Auth::user()
-            ->savedLocations()
-            ->latest()
-            ->get();
+    ->savedLocations()
+    ->latest()
+    ->paginate(10)
+    ->withQueryString();
 
         return inertia('locations/index', [
             'locations' => $locations,
@@ -39,13 +41,9 @@ public function search(Request $request, OpenMeteoService $openMeteo)
     }
 }
 
-public function store(Request $request)
+public function store(StoreLocationRequest $request)
 {
-    $validated = $request->validate([
-        'place_name' => ['required', 'string', 'max:255'],
-        'latitude' => ['required', 'numeric', 'between:-90,90'],
-        'longitude' => ['required', 'numeric', 'between:-180,180'],
-    ]);
+    $validated = $request->validated();
 
     $location = $request->user()->savedLocations()->firstOrCreate(
         [

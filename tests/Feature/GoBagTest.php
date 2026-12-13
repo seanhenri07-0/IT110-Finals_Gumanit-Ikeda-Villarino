@@ -144,8 +144,9 @@ public function test_authenticated_user_can_view_their_go_bag_items(): void
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
-    ->has('items', 1)
-    ->where('items.0.item_name', 'First Aid Kit')
+    ->where('items.current_page', 1)
+    ->where('items.data.0.item_name', 'First Aid Kit')
+    ->has('items.data', 1)
 );
 }
 public function test_user_cannot_delete_another_users_go_bag_item(): void
@@ -199,9 +200,10 @@ public function test_user_cannot_delete_another_users_go_bag_item(): void
     $response->assertOk();
 
     $response->assertInertia(fn ($page) => $page
-        ->has('items', 1)
-        ->where('items.0.item_name', 'First Aid Kit')
-    );
+    ->where('items.current_page', 1)
+    ->where('items.data.0.item_name', 'First Aid Kit')
+    ->has('items.data', 1)
+);
 }
 
         public function test_guest_cannot_access_go_bag(): void

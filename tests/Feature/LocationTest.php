@@ -118,9 +118,10 @@ public function test_user_can_only_view_their_own_saved_locations(): void
     $response->assertOk();
 
     $response->assertInertia(fn ($page) => $page
-        ->has('locations', 1)
-        ->where('locations.0.place_name', 'Bayugan City')
-    );
+    ->where('locations.current_page', 1)
+    ->where('locations.data.0.place_name', 'Bayugan City')
+    ->has('locations.data', 1)
+);
 }
 
 public function test_guest_cannot_access_saved_locations(): void
