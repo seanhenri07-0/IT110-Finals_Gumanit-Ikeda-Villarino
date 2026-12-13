@@ -40,12 +40,20 @@ Sino Ang Bagyo helps families prepare for, stay safe during and recover from typ
     ```bash
     cp .env.example .env
     ```
+<<<<<<< HEAD
 4. Create a PostgreSQL database named `SinoAngBagyo`, then update `.env`:
+=======
+4. Create a PostgreSQL database named `handatayo`, then update `.env`:
+>>>>>>> 683e41fb6dff205aee4257c84c6549fc158a7995
     ```env
     DB_CONNECTION=pgsql
     DB_HOST=127.0.0.1
     DB_PORT=5432
+<<<<<<< HEAD
     DB_DATABASE=SinoAngBagyo
+=======
+    DB_DATABASE=handatayo
+>>>>>>> 683e41fb6dff205aee4257c84c6549fc158a7995
     DB_USERNAME=postgres
     DB_PASSWORD=your_password
     ```
