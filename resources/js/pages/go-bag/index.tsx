@@ -25,6 +25,11 @@ export default function GoBag({ items }: Props) {
     const [editingId, setEditingId] = useState<number | null>(null);
     const form = useForm(emptyItem);
 
+    const [filter, setFilter] = useState('All');
+    const shownItems = items.data.filter(
+        (item) => filter === 'All' || item.is_packed === (filter === 'Packed'),
+    );
+
     const startEdit = (item: Item) => {
         setEditingId(item.id);
         form.clearErrors();
@@ -95,8 +100,21 @@ export default function GoBag({ items }: Props) {
                 </p>
             ))}
 
-            {items.data.length === 0 && <p>No items yet.</p>}
-            {items.data.map((item) => (
+            <div className="mb-2 flex gap-2">
+                {['All', 'Packed', 'Not packed'].map((option) => (
+                    <Button
+                        key={option}
+                        size="sm"
+                        variant={filter === option ? 'default' : 'outline'}
+                        onClick={() => setFilter(option)}
+                    >
+                        {option}
+                    </Button>
+                ))}
+            </div>
+
+            {shownItems.length === 0 && <p>No items to show.</p>}
+            {shownItems.map((item) => (
                 <div key={item.id} className="flex items-center gap-3 py-2">
                     <input
                         type="checkbox"
