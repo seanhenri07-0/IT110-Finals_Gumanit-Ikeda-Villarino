@@ -17,9 +17,7 @@ export default function Story({ location, weather, flood }: StoryProps) {
             <Head title="Flood Preparedness | Before, During & After" />
 
             <main className="min-h-screen bg-slate-100 p-8 text-slate-900">
-                <h1 className="mb-4 text-3xl font-bold">
-                    Flood Preparedness
-                </h1>
+                <h1 className="mb-4 text-3xl font-bold">Flood Preparedness</h1>
 
                 <p className="mb-6 text-lg">
                     Welcome to your weather and flood preparedness guide.
@@ -41,9 +39,7 @@ export default function Story({ location, weather, flood }: StoryProps) {
                     </h2>
 
                     {weather ? (
-                        <p>
-                            Temperature: {weather.current?.temperature_2m}°C
-                        </p>
+                        <p>Temperature: {weather.current?.temperature_2m}°C</p>
                     ) : (
                         <p>Weather information is currently unavailable.</p>
                     )}
@@ -56,8 +52,8 @@ export default function Story({ location, weather, flood }: StoryProps) {
 
                     {flood ? (
                         <p>
-                            River discharge:{' '}
-                            {flood.daily?.river_discharge?.[0]} m³/s
+                            River discharge: {flood.daily?.river_discharge?.[0]}{' '}
+                            m³/s
                         </p>
                     ) : (
                         <p>Flood information is currently unavailable.</p>
