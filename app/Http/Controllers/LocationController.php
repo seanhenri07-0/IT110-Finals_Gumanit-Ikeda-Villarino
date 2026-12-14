@@ -1,72 +1,72 @@
 <?php
+
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreLocationRequest;
 use App\Models\SavedLocation;
 use App\Services\OpenMeteoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Requests\StoreLocationRequest;
 
 class LocationController extends Controller
 {
     public function index()
     {
         $locations = Auth::user()
-    ->savedLocations()
-    ->latest()
-    ->paginate(10)
-    ->withQueryString();
+            ->savedLocations()
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return inertia('locations/index', [
             'locations' => $locations,
         ]);
     }
 
-public function search(Request $request, OpenMeteoService $openMeteo)
-{
-    $validated = $request->validate([
-        'query' => ['required', 'string', 'min:2', 'max:100'],
-    ]);
-
-    try {
-        $locations = $openMeteo->searchLocations($validated['query']);
-
-        return response()->json([
-            'locations' => $locations,
+    public function search(Request $request, OpenMeteoService $openMeteo)
+    {
+        $validated = $request->validate([
+            'query' => ['required', 'string', 'min:2', 'max:100'],
         ]);
-    } catch (\Throwable $exception) {
-        return response()->json([
-            'message' => 'Location search is temporarily unavailable. Please try again.',
-        ], 503);
+
+        try {
+            $locations = $openMeteo->searchLocations($validated['query']);
+
+            return response()->json([
+                'locations' => $locations,
+            ]);
+        } catch (\Throwable $exception) {
+            return response()->json([
+                'message' => 'Location search is temporarily unavailable. Please try again.',
+            ], 503);
+        }
     }
-}
 
-public function store(StoreLocationRequest $request)
-{
-    $validated = $request->validated();
+    public function store(StoreLocationRequest $request)
+    {
+        $validated = $request->validated();
 
-    $location = $request->user()->savedLocations()->firstOrCreate(
-        [
-            'latitude' => $validated['latitude'],
-            'longitude' => $validated['longitude'],
-        ],
-        [
-            'place_name' => $validated['place_name'],
-        ]
-    );
+        $location = $request->user()->savedLocations()->firstOrCreate(
+            [
+                'latitude' => $validated['latitude'],
+                'longitude' => $validated['longitude'],
+            ],
+            [
+                'place_name' => $validated['place_name'],
+            ]
+        );
 
-    return back()->with('success', 'Location saved successfully.');
-}
+        return back()->with('success', 'Location saved successfully.');
+    }
 
-public function destroy(SavedLocation $location)
-{
-    $ownedLocation = request()->user()
-        ->savedLocations()
-        ->findOrFail($location->id);
+    public function destroy(SavedLocation $location)
+    {
+        $ownedLocation = request()->user()
+            ->savedLocations()
+            ->findOrFail($location->id);
 
-    $ownedLocation->delete();
+        $ownedLocation->delete();
 
-    return back()->with('success', 'Location removed successfully.');
-}
-
+        return back()->with('success', 'Location removed successfully.');
+    }
 }

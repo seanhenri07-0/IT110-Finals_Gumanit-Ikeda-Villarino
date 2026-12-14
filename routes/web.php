@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\StoryController;
-use App\Http\Controllers\LocationController;
 use App\Http\Controllers\GoBagController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\StoryController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [StoryController::class, 'index'])->name('home');
 
