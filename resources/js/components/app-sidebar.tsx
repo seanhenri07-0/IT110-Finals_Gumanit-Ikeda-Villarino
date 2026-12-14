@@ -3,6 +3,7 @@ import {
     Backpack,
     BookOpen,
     FolderGit2,
+    House,
     LayoutGrid,
     MapPin,
 } from 'lucide-react';
@@ -23,6 +24,12 @@ import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
+    {
+        title: 'Home',
+        href: '/',
+        icon: House,
+    },
+
     {
         title: 'Dashboard',
         href: dashboard(),
