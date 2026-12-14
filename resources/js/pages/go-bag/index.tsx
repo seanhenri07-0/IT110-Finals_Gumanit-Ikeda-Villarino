@@ -1,4 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
+import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,15 +19,37 @@ type Props = {
     };
 };
 
-export default function GoBag({ items }: Props) {
-    const form = useForm({ item_name: '', category: '', quantity: 1 });
+const emptyItem = { item_name: '', category: '', quantity: 1 };
 
-    const addItem = (e: FormEvent) => {
-        e.preventDefault();
-        form.post('/go-bag', {
-            preserveScroll: true,
-            onSuccess: () => form.reset(),
+export default function GoBag({ items }: Props) {
+    const [editingId, setEditingId] = useState<number | null>(null);
+    const form = useForm(emptyItem);
+
+    const startEdit = (item: Item) => {
+        setEditingId(item.id);
+        form.clearErrors();
+        form.setData({
+            item_name: item.item_name,
+            category: item.category,
+            quantity: item.quantity,
         });
+    };
+
+    const stopEdit = () => {
+        setEditingId(null);
+        form.clearErrors();
+        form.setData(emptyItem);
+    };
+
+    const saveItem = (e: FormEvent) => {
+        e.preventDefault();
+        const options = { preserveScroll: true, onSuccess: stopEdit };
+
+        if (editingId === null) {
+            form.post('/go-bag', options);
+        } else {
+            form.patch(`/go-bag/${editingId}`, options);
+        }
     };
 
     return (
@@ -34,7 +57,7 @@ export default function GoBag({ items }: Props) {
             <Head title="Go-Bag" />
             <h1 className="mb-4 text-2xl font-bold">My Go-Bag</h1>
 
-            <form onSubmit={addItem} className="mb-6 flex flex-wrap gap-2">
+            <form onSubmit={saveItem} className="mb-6 flex flex-wrap gap-2">
                 <Input
                     className="flex-1"
                     placeholder="Item name"
@@ -58,8 +81,13 @@ export default function GoBag({ items }: Props) {
                     }
                 />
                 <Button type="submit" disabled={form.processing}>
-                    Add
+                    {editingId === null ? 'Add' : 'Save'}
                 </Button>
+                {editingId !== null && (
+                    <Button type="button" variant="outline" onClick={stopEdit}>
+                        Cancel
+                    </Button>
+                )}
             </form>
             {Object.values(form.errors).map((error) => (
                 <p key={error} className="text-sm text-red-500">
@@ -72,6 +100,7 @@ export default function GoBag({ items }: Props) {
                 <div key={item.id} className="flex items-center gap-3 py-2">
                     <input
                         type="checkbox"
+                        aria-label={`Packed: ${item.item_name}`}
                         checked={item.is_packed}
                         onChange={() =>
                             router.patch(
@@ -85,11 +114,20 @@ export default function GoBag({ items }: Props) {
                         {item.item_name} ({item.quantity}) - {item.category}
                     </span>
                     <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => startEdit(item)}
+                    >
+                        Edit
+                    </Button>
+                    <Button
                         variant="destructive"
                         size="sm"
                         onClick={() =>
                             router.delete(`/go-bag/${item.id}`, {
                                 preserveScroll: true,
+                                onSuccess: () =>
+                                    editingId === item.id && stopEdit(),
                             })
                         }
                     >
