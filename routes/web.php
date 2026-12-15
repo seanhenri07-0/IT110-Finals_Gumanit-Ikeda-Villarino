@@ -1,13 +1,13 @@
 <?php
 
-use App\Http\Controllers\GoBagController;
-use App\Http\Controllers\LocationController;
-use App\Http\Controllers\StoryController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StoryController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\GoBagController;
 
 Route::get('/', [StoryController::class, 'index'])->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware('auth')->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });
 
@@ -20,9 +20,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/locations', [LocationController::class, 'store'])
         ->name('locations.store');
-
+    Route::post('/locations/default', [LocationController::class, 'selectDefault'])
+    ->name('locations.default');
     Route::delete('/locations/{location}', [LocationController::class, 'destroy'])
         ->name('locations.destroy');
+    Route::post('/locations/{location}/select', [LocationController::class, 'select'])
+    ->name('locations.select');
     Route::get('/go-bag', [GoBagController::class, 'index'])
         ->name('go-bag.index');
 

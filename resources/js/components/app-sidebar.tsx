@@ -4,7 +4,6 @@ import {
     CloudSun,
     FolderGit2,
     House,
-    LayoutGrid,
     MapPin,
     ShieldCheck,
 } from 'lucide-react';
@@ -22,7 +21,6 @@ import {
     SidebarMenuItem,
     SidebarRail,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -30,11 +28,6 @@ const mainNavItems: NavItem[] = [
         title: 'Home',
         href: '/',
         icon: House,
-    },
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
     },
     {
         title: 'Go-Bag',
@@ -72,7 +65,7 @@ export function AppSidebar() {
                             asChild
                             className="rounded-xl hover:bg-sidebar-accent"
                         >
-                            <Link href={dashboard()} prefetch>
+                            <Link href="/" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
