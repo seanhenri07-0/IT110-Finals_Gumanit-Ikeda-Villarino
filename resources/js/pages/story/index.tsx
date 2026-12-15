@@ -3,16 +3,16 @@ import type { ReactNode } from 'react';
 
 interface StoryProps {
     location: {
-    name: string;
-    latitude: number;
-    longitude: number;
-    is_default: boolean;
-    selected_id: number | null;
-};
-savedLocations: {
-    id: number;
-    place_name: string;
-}[];
+        name: string;
+        latitude: number;
+        longitude: number;
+        is_default: boolean;
+        selected_id: number | null;
+    };
+    savedLocations: {
+        id: number;
+        place_name: string;
+    }[];
     weather: {
         current?: {
             temperature_2m: number;
@@ -114,8 +114,13 @@ function Stat({ label, value }: { label: string; value: string }) {
     );
 }
 
-export default function Story({ location, weather, flood, savedLocations }: StoryProps) {
-        const page = usePage();
+export default function Story({
+    location,
+    weather,
+    flood,
+    savedLocations,
+}: StoryProps) {
+    const page = usePage();
     const now = weather?.current;
     const forecast = weather?.daily;
 
@@ -130,7 +135,6 @@ export default function Story({ location, weather, flood, savedLocations }: Stor
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 md:p-8">
                 <Head title="Before, During and After a Typhoon" />
 
-                
                 {/* Hero */}
                 <header className="flex flex-col gap-5 rounded-3xl bg-navy p-8 text-navy-foreground">
                     <nav
@@ -162,70 +166,72 @@ export default function Story({ location, weather, flood, savedLocations }: Stor
                         )}
                     </nav>
 
-                    
-<div>
-    <p className="text-sm font-medium text-white/70">
-        {location.name}
-    </p>
+                    <div>
+                        <p className="text-sm font-medium text-white/70">
+                            {location.name}
+                        </p>
 
-    {page.props.auth.user && (
-        <div className="mt-3">
-            <label
-                htmlFor="location-selector"
-                className="mb-1 block text-sm font-medium text-white/80"
-            >
-                Monitor another location
-            </label>
+                        {page.props.auth.user && (
+                            <div className="mt-3">
+                                <label
+                                    htmlFor="location-selector"
+                                    className="mb-1 block text-sm font-medium text-white/80"
+                                >
+                                    Monitor another location
+                                </label>
 
-            <select
-                id="location-selector"
-                value={location.selected_id ?? 'default'}
-                onChange={(event) => {
-    const selectedId = event.target.value;
+                                <select
+                                    id="location-selector"
+                                    value={location.selected_id ?? 'default'}
+                                    onChange={(event) => {
+                                        const selectedId = event.target.value;
 
-    if (selectedId === 'default') {
-        router.post('/locations/default');
-    } else if (selectedId) {
-        router.post(`/locations/${selectedId}/select`);
-    }
-}}
-               className="w-full max-w-sm rounded-lg border border-white/30 bg-white px-3 py-2 text-sm text-gray-900"
-size={1}
-            >
-                <option value="default">
-                    Default Location
-                </option>
-                <option value="" disabled>
-                    Select a saved location
-                </option>
+                                        if (selectedId === 'default') {
+                                            router.post('/locations/default');
+                                        } else if (selectedId) {
+                                            router.post(
+                                                `/locations/${selectedId}/select`,
+                                            );
+                                        }
+                                    }}
+                                    className="w-full max-w-sm rounded-lg border border-white/30 bg-white px-3 py-2 text-sm text-gray-900"
+                                    size={1}
+                                >
+                                    <option value="default">
+                                        Default Location
+                                    </option>
+                                    <option value="" disabled>
+                                        Select a saved location
+                                    </option>
 
-                {savedLocations.map((savedLocation) => (
-                    <option
-                        key={savedLocation.id}
-                        value={savedLocation.id}
-                    >
-                        {savedLocation.place_name}
-                    </option>
-                ))}
-            </select>
+                                    {savedLocations.map((savedLocation) => (
+                                        <option
+                                            key={savedLocation.id}
+                                            value={savedLocation.id}
+                                        >
+                                            {savedLocation.place_name}
+                                        </option>
+                                    ))}
+                                </select>
 
-            {savedLocations.length === 0 && (
-                <p className="mt-1 text-xs text-white/70">
-                    Save a location first to monitor its weather and river conditions.
-                </p>
-            )}
-        </div>
-    )}
+                                {savedLocations.length === 0 && (
+                                    <p className="mt-1 text-xs text-white/70">
+                                        Save a location first to monitor its
+                                        weather and river conditions.
+                                    </p>
+                                )}
+                            </div>
+                        )}
 
-    <h1 className="mt-4 font-display text-4xl font-bold tracking-tight">
-        Sino Ang Bagyo
-    </h1>
+                        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight">
+                            Sino Ang Bagyo
+                        </h1>
 
-    <p className="mt-3 max-w-xl text-base text-white/85">
-        When a typhoon is coming, is your family ready?
-        Prepare, stay safe and recover.
-    </p>
-</div>
+                        <p className="mt-3 max-w-xl text-base text-white/85">
+                            When a typhoon is coming, is your family ready?
+                            Prepare, stay safe and recover.
+                        </p>
+                    </div>
 
                     <nav
                         aria-label="Typhoon stages"
