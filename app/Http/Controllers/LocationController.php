@@ -60,24 +60,24 @@ class LocationController extends Controller
     }
 
     public function select(Request $request, SavedLocation $location)
-{
-    $ownedLocation = $request->user()
-        ->savedLocations()
-        ->findOrFail($location->id);
+    {
+        $ownedLocation = $request->user()
+            ->savedLocations()
+            ->findOrFail($location->id);
 
-    $request->session()->put('selected_location_id', $ownedLocation->id);
+        $request->session()->put('selected_location_id', $ownedLocation->id);
 
-    return redirect()->route('home')
-        ->with('success', 'Location selected successfully.');
-}
+        return redirect()->route('home')
+            ->with('success', 'Location selected successfully.');
+    }
 
-public function selectDefault(Request $request)
-{
-    $request->session()->forget('selected_location_id');
+    public function selectDefault(Request $request)
+    {
+        $request->session()->forget('selected_location_id');
 
-    return redirect()->route('home')
-        ->with('success', 'Returned to default location: Butuan City.');
-}
+        return redirect()->route('home')
+            ->with('success', 'Returned to default location: Butuan City.');
+    }
 
     public function destroy(SavedLocation $location)
     {

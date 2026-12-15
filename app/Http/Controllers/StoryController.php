@@ -23,10 +23,11 @@ class StoryController extends Controller
 
             if ($selectedLocationId) {
                 $selectedLocation = $user->savedLocations()
-                    ->find($selectedLocationId);
+                    ->whereKey($selectedLocationId)
+                    ->first();
             }
 
-            if (!$selectedLocation) {
+            if (! $selectedLocation) {
                 $request->session()->forget('selected_location_id');
             }
         }
@@ -72,7 +73,7 @@ class StoryController extends Controller
                 'name' => $locationName,
                 'latitude' => $latitude,
                 'longitude' => $longitude,
-                'is_default' => !$selectedLocation,
+                'is_default' => ! $selectedLocation,
                 'selected_id' => $selectedLocation?->id,
             ],
             'savedLocations' => $savedLocations,

@@ -185,89 +185,86 @@ class LocationTest extends TestCase
             ]);
     }
 
-public function test_authenticated_user_can_select_their_own_saved_location(): void
-{
-    $user = User::factory()->create();
+    public function test_authenticated_user_can_select_their_own_saved_location(): void
+    {
+        $user = User::factory()->create();
 
-    $location = SavedLocation::create([
-        'user_id' => $user->id,
-        'place_name' => 'Cebu City',
-        'latitude' => 10.3157,
-        'longitude' => 123.8854,
-    ]);
+        $location = SavedLocation::create([
+            'user_id' => $user->id,
+            'place_name' => 'Cebu City',
+            'latitude' => 10.3157,
+            'longitude' => 123.8854,
+        ]);
 
-    $response = $this->actingAs($user)
-        ->post('/locations/'.$location->id.'/select');
+        $response = $this->actingAs($user)
+            ->post('/locations/'.$location->id.'/select');
 
-    $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('home'));
 
-    $response->assertSessionHas(
-        'selected_location_id',
-        $location->id
-    );
-}
+        $response->assertSessionHas(
+            'selected_location_id',
+            $location->id
+        );
+    }
 
+    public function test_user_cannot_select_another_users_location(): void
+    {
+        $owner = User::factory()->create();
+        $otherUser = User::factory()->create();
 
-public function test_user_cannot_select_another_users_location(): void
-{
-    $owner = User::factory()->create();
-    $otherUser = User::factory()->create();
+        $location = SavedLocation::create([
+            'user_id' => $owner->id,
+            'place_name' => 'Cebu City',
+            'latitude' => 10.3157,
+            'longitude' => 123.8854,
+        ]);
 
-    $location = SavedLocation::create([
-        'user_id' => $owner->id,
-        'place_name' => 'Cebu City',
-        'latitude' => 10.3157,
-        'longitude' => 123.8854,
-    ]);
+        $response = $this->actingAs($otherUser)
+            ->post('/locations/'.$location->id.'/select');
 
-    $response = $this->actingAs($otherUser)
-        ->post('/locations/'.$location->id.'/select');
+        $response->assertNotFound();
 
-    $response->assertNotFound();
+        $this->assertDatabaseHas('saved_locations', [
+            'id' => $location->id,
+            'user_id' => $owner->id,
+        ]);
+    }
 
-    $this->assertDatabaseHas('saved_locations', [
-        'id' => $location->id,
-        'user_id' => $owner->id,
-    ]);
-}
+    public function test_homepage_falls_back_to_butuan_when_selected_location_is_deleted(): void
+    {
+        $user = User::factory()->create();
 
+        $location = SavedLocation::create([
+            'user_id' => $user->id,
+            'place_name' => 'Cebu City',
+            'latitude' => 10.3157,
+            'longitude' => 123.8854,
+        ]);
 
-public function test_homepage_falls_back_to_butuan_when_selected_location_is_deleted(): void
-{
-    $user = User::factory()->create();
+        $this->actingAs($user);
 
-    $location = SavedLocation::create([
-        'user_id' => $user->id,
-        'place_name' => 'Cebu City',
-        'latitude' => 10.3157,
-        'longitude' => 123.8854,
-    ]);
+        $this->withSession([
+            'selected_location_id' => $location->id,
+        ]);
 
-    $this->actingAs($user);
+        $this->delete('/locations/'.$location->id);
 
-    $this->withSession([
-        'selected_location_id' => $location->id,
-    ]);
+        $this->assertDatabaseMissing('saved_locations', [
+            'id' => $location->id,
+        ]);
 
-    $this->delete('/locations/'.$location->id);
+        $this->withoutVite();
 
-    $this->assertDatabaseMissing('saved_locations', [
-        'id' => $location->id,
-    ]);
+        $response = $this->get('/');
 
-    $this->withoutVite();
+        $response->assertOk();
 
-    $response = $this->get('/');
+        $response->assertInertia(fn ($page) => $page
+            ->where('location.name', 'Butuan City')
+            ->where('location.is_default', true)
+            ->where('location.selected_id', null)
+        );
 
-    $response->assertOk();
-
-    $response->assertInertia(fn ($page) => $page
-        ->where('location.name', 'Butuan City')
-        ->where('location.is_default', true)
-        ->where('location.selected_id', null)
-    );
-
-    $response->assertSessionMissing('selected_location_id');
-}
-
+        $response->assertSessionMissing('selected_location_id');
+    }
 }

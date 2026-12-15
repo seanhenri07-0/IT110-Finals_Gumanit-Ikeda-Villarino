@@ -50,11 +50,17 @@ class User extends Authenticatable implements PasskeyUser
         ];
     }
 
+    /**
+     * @return HasMany<SavedLocation, $this>
+     */
     public function savedLocations(): HasMany
     {
         return $this->hasMany(SavedLocation::class);
     }
 
+    /**
+     * @return HasMany<GoBagItem, $this>
+     */
     public function goBagItems(): HasMany
     {
         return $this->hasMany(GoBagItem::class);
