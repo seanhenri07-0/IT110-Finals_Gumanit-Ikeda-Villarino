@@ -70,7 +70,7 @@ export function AppSidebar() {
                         <SidebarMenuButton
                             size="lg"
                             asChild
-                            className="hover:bg-sidebar-accent rounded-xl"
+                            className="rounded-xl hover:bg-sidebar-accent"
                         >
                             <Link href={dashboard()} prefetch>
                                 <AppLogo />
@@ -78,7 +78,7 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
-                <p className="text-sidebar-foreground/70 px-2 text-xs leading-snug group-data-[collapsible=icon]:hidden">
+                <p className="px-2 text-xs leading-snug text-sidebar-foreground/70 group-data-[collapsible=icon]:hidden">
                     Prepare, stay safe and recover from every typhoon.
                 </p>
             </SidebarHeader>
@@ -89,15 +89,15 @@ export function AppSidebar() {
 
             <SidebarFooter className="gap-3 pb-4">
                 {/* Status card: hidden when the sidebar is collapsed to icons */}
-                <div className="bg-sidebar-accent text-sidebar-accent-foreground flex items-start gap-3 rounded-2xl p-3 group-data-[collapsible=icon]:hidden">
-                    <span className="bg-sidebar-primary text-sidebar-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-xl">
+                <div className="flex items-start gap-3 rounded-2xl bg-sidebar-accent p-3 text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
                         <ShieldCheck className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                         <p className="font-display text-sm font-bold">
                             No typhoon signal
                         </p>
-                        <p className="text-sidebar-foreground/70 text-xs">
+                        <p className="text-xs text-sidebar-foreground/70">
                             Check your saved locations for the latest forecast.
                         </p>
                     </div>

@@ -63,11 +63,11 @@ export default function GoBag({ items }: Props) {
     };
 
     return (
-        <div className="bg-background min-h-screen px-4 py-8 sm:px-6">
+        <div className="min-h-screen bg-background px-4 py-8 sm:px-6">
             <Head title="Go-Bag" />
             <div className="mx-auto flex max-w-3xl flex-col gap-6">
                 {/* Header with packing progress */}
-                <section className="bg-navy text-navy-foreground flex flex-col gap-5 rounded-3xl p-6 sm:p-8">
+                <section className="flex flex-col gap-5 rounded-3xl bg-navy p-6 text-navy-foreground sm:p-8">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
                             <p className="text-sm font-medium text-white/70">
@@ -87,10 +87,10 @@ export default function GoBag({ items }: Props) {
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={percent}
-                        className="bg-navy-muted h-3 overflow-hidden rounded-full"
+                        className="h-3 overflow-hidden rounded-full bg-navy-muted"
                     >
                         <div
-                            className="bg-sidebar-primary h-3 rounded-full transition-all"
+                            className="h-3 rounded-full bg-sidebar-primary transition-all"
                             style={{ width: `${percent}%` }}
                         />
                     </div>
@@ -99,7 +99,7 @@ export default function GoBag({ items }: Props) {
                 {/* Add / edit form */}
                 <form
                     onSubmit={saveItem}
-                    className="bg-card border-border flex flex-col gap-4 rounded-3xl border p-6"
+                    className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6"
                 >
                     <h2 className="font-display text-lg font-bold">
                         {editingId === null ? 'Add an item' : 'Edit item'}
@@ -108,7 +108,7 @@ export default function GoBag({ items }: Props) {
                         <div className="flex min-w-48 flex-1 flex-col gap-1.5">
                             <label
                                 htmlFor="item_name"
-                                className="text-muted-foreground text-sm font-medium"
+                                className="text-sm font-medium text-muted-foreground"
                             >
                                 Item name
                             </label>
@@ -124,7 +124,7 @@ export default function GoBag({ items }: Props) {
                         <div className="flex w-full flex-col gap-1.5 sm:w-44">
                             <label
                                 htmlFor="category"
-                                className="text-muted-foreground text-sm font-medium"
+                                className="text-sm font-medium text-muted-foreground"
                             >
                                 Category
                             </label>
@@ -140,7 +140,7 @@ export default function GoBag({ items }: Props) {
                         <div className="flex w-24 flex-col gap-1.5">
                             <label
                                 htmlFor="quantity"
-                                className="text-muted-foreground text-sm font-medium"
+                                className="text-sm font-medium text-muted-foreground"
                             >
                                 Qty
                             </label>
@@ -162,7 +162,7 @@ export default function GoBag({ items }: Props) {
                     {Object.values(form.errors).length > 0 && (
                         <div
                             role="alert"
-                            className="bg-warning text-warning-foreground rounded-2xl px-4 py-3 text-sm font-medium"
+                            className="rounded-2xl bg-warning px-4 py-3 text-sm font-medium text-warning-foreground"
                         >
                             {Object.values(form.errors).map((error) => (
                                 <p key={error}>{error}</p>
@@ -192,7 +192,7 @@ export default function GoBag({ items }: Props) {
                 </form>
 
                 {/* Filter + list */}
-                <section className="bg-card border-border flex flex-col gap-4 rounded-3xl border p-6">
+                <section className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6">
                     <div
                         role="group"
                         aria-label="Filter items"
@@ -215,8 +215,8 @@ export default function GoBag({ items }: Props) {
                     </div>
 
                     {shownItems.length === 0 && (
-                        <div className="bg-muted text-muted-foreground rounded-2xl px-4 py-10 text-center">
-                            <p className="text-foreground font-semibold">
+                        <div className="rounded-2xl bg-muted px-4 py-10 text-center text-muted-foreground">
+                            <p className="font-semibold text-foreground">
                                 No items to show
                             </p>
                             <p className="mt-1 text-sm">
@@ -232,13 +232,13 @@ export default function GoBag({ items }: Props) {
                                 key={item.id}
                                 className={`flex flex-wrap items-center gap-3 rounded-2xl border px-4 py-3 ${
                                     item.is_packed
-                                        ? 'bg-accent border-transparent'
-                                        : 'bg-card border-border'
-                                } ${editingId === item.id ? 'ring-ring ring-2' : ''}`}
+                                        ? 'border-transparent bg-accent'
+                                        : 'border-border bg-card'
+                                } ${editingId === item.id ? 'ring-2 ring-ring' : ''}`}
                             >
                                 <input
                                     type="checkbox"
-                                    className="accent-primary size-5 shrink-0"
+                                    className="size-5 shrink-0 accent-primary"
                                     aria-label={`Packed: ${item.item_name}`}
                                     checked={item.is_packed}
                                     onChange={() =>
@@ -260,7 +260,7 @@ export default function GoBag({ items }: Props) {
                                         {item.item_name}
                                     </p>
                                     <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-                                        <span className="bg-secondary text-secondary-foreground rounded-full px-2.5 py-0.5 text-xs font-semibold">
+                                        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
                                             {item.category}
                                         </span>
                                         <span className="text-muted-foreground">
@@ -308,7 +308,7 @@ export default function GoBag({ items }: Props) {
                             {items.prev_page_url ? (
                                 <Link
                                     href={items.prev_page_url}
-                                    className="border-input hover:bg-accent rounded-xl border px-5 py-2.5 text-sm font-semibold"
+                                    className="rounded-xl border border-input px-5 py-2.5 text-sm font-semibold hover:bg-accent"
                                 >
                                     Previous
                                 </Link>
@@ -318,7 +318,7 @@ export default function GoBag({ items }: Props) {
                             {items.next_page_url && (
                                 <Link
                                     href={items.next_page_url}
-                                    className="border-input hover:bg-accent rounded-xl border px-5 py-2.5 text-sm font-semibold"
+                                    className="rounded-xl border border-input px-5 py-2.5 text-sm font-semibold hover:bg-accent"
                                 >
                                     Next
                                 </Link>
