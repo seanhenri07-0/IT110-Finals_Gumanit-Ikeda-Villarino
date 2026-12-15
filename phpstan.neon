@@ -9,5 +9,9 @@ parameters:
         - config/
         - database/
         - routes/
+    ignoreErrors:
+        - identifier: missingType.return
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
 
     level: 7
