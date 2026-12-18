@@ -1,6 +1,8 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
+import LocationsMap from '@/components/locations-map';
+import type { MapPoint } from '@/components/locations-map';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -65,6 +67,26 @@ export default function Locations({ locations }: Props) {
         }
     };
 
+        const points = useMemo<MapPoint[]>(
+        () => [
+            ...locations.data.map((location) => ({
+                id: location.id,
+                name: location.place_name,
+                latitude: Number(location.latitude),
+                longitude: Number(location.longitude),
+                saved: true,
+            })),
+            ...results.map((place) => ({
+                id: place.id,
+                name: place.name,
+                latitude: place.latitude,
+                longitude: place.longitude,
+                saved: false,
+            })),
+        ],
+        [locations.data, results],
+    );
+
     const save = (place: SearchResult) => {
         router.post(
             '/locations',
@@ -94,6 +116,8 @@ export default function Locations({ locations }: Props) {
                 </Button>
             </form>
             {message && <p className="mb-4 text-sm">{message}</p>}
+
+                        <LocationsMap points={points} />
 
             {results.map((place) => (
                 <div key={place.id} className="flex items-center gap-3 py-2">

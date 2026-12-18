@@ -1,5 +1,8 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import { useMemo } from 'react';
 import type { ReactNode } from 'react';
+import LocationsMap from '@/components/locations-map';
+
 
 interface StoryProps {
     location: {
@@ -121,6 +124,18 @@ export default function Story({
     savedLocations,
 }: StoryProps) {
     const page = usePage();
+        const mapPoints = useMemo(
+        () => [
+            {
+                id: 'current',
+                name: location.name,
+                latitude: location.latitude,
+                longitude: location.longitude,
+                saved: true,
+            },
+        ],
+        [location.name, location.latitude, location.longitude],
+    );
     const now = weather?.current;
     const forecast = weather?.daily;
 
@@ -252,6 +267,9 @@ export default function Story({
                         ))}
                     </nav>
                 </header>
+
+                                {/* Map */}
+                <LocationsMap points={mapPoints} />
 
                 {/* Before */}
                 <Section
