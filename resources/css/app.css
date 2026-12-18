@@ -1,3 +1,4 @@
+
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
@@ -206,4 +207,18 @@
     .chip-rising {
         @apply rounded-full bg-warning px-2.5 py-1 text-xs font-semibold text-warning-foreground;
     }
+}
+
+body {
+    background: #051525 url('../images/background.png') center / cover no-repeat fixed !important;
+}
+
+[data-slot='sidebar-wrapper'],
+[data-slot='sidebar-inset'],
+.min-h-screen.bg-background {
+    background: transparent !important;
+}
+
+[data-slot='sidebar-inset'] {
+    background: oklch(0.19 0.04 250 / 0.55) !important;
 }
