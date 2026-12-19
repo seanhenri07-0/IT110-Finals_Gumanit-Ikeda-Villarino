@@ -65,9 +65,6 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
-                <p className="px-2 text-xs leading-snug text-sidebar-foreground/70 group-data-[collapsible=icon]:hidden">
-                    Prepare, stay safe and recover from every typhoon.
-                </p>
             </SidebarHeader>
 
             <SidebarContent className="px-1">
