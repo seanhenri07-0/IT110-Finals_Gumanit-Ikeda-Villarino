@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import {
     Backpack,
     CloudSun,
-    FolderGit2,
     House,
     MapPin,
     ShieldCheck,
@@ -43,11 +42,6 @@ const mainNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Project repository',
-        href: 'https://github.com/seanhenri07-0/IT110-Finals_Gumanit-Ikeda-Villarino',
-        icon: FolderGit2,
-    },
-    {
         title: 'Weather by Open-Meteo',
         href: 'https://open-meteo.com/',
         icon: CloudSun,
@@ -56,7 +50,7 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     return (
-        <Sidebar collapsible="icon" variant="inset">
+      <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader className="pt-4 pb-2">
                 <SidebarMenu>
                     <SidebarMenuItem>
@@ -100,7 +94,6 @@ export function AppSidebar() {
                 <NavUser />
             </SidebarFooter>
 
-            {/* Thin drag area to collapse or expand the sidebar */}
             <SidebarRail />
         </Sidebar>
     );

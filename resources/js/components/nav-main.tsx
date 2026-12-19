@@ -21,6 +21,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                         <SidebarMenuButton
                             asChild
                             isActive={isCurrentUrl(item.href)}
+                            className="rounded-xl group-data-[collapsible=icon]:rounded-full data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
                             tooltip={{ children: item.title }}
                         >
                             <Link href={item.href} prefetch>

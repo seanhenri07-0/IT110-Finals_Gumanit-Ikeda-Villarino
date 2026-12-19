@@ -269,3 +269,12 @@ body::before {
         @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 font-semibold text-white transition hover:bg-white/15;
     }
 }
+
+[data-sidebar='sidebar'] {
+    border-radius: 1.5rem;
+}
+
+[data-slot='sidebar-inset'] {
+    border-radius: 1.5rem !important;
+    overflow: hidden;
+}
