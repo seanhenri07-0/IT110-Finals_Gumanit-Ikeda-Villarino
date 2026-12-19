@@ -1,4 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Backpack, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,10 @@ export default function GoBag({ items }: Props) {
     const shownItems = items.data.filter(
         (item) => filter === 'All' || item.is_packed === (filter === 'Packed'),
     );
+    const packedCount = items.data.filter((item) => item.is_packed).length;
+    const packedPct = items.data.length
+        ? Math.round((packedCount / items.data.length) * 100)
+        : 0;
 
     const startEdit = (item: Item) => {
         setEditingId(item.id);
@@ -58,25 +63,58 @@ export default function GoBag({ items }: Props) {
     };
 
     return (
-        <div className="max-w-2xl p-6">
+        <div className="mx-auto w-full max-w-3xl p-4 text-white md:p-8">
             <Head title="Go-Bag" />
-            <h1 className="mb-4 text-2xl font-bold">My Go-Bag</h1>
 
-            <form onSubmit={saveItem} className="mb-6 flex flex-wrap gap-2">
+            {/* Header + progress */}
+            <div className="glass mb-5 p-6 sm:p-8">
+                <div className="flex items-center gap-4">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-amber-400 text-slate-900 shadow-lg shadow-amber-500/30">
+                        <Backpack className="size-6" />
+                    </span>
+                    <div>
+                        <h1 className="font-display text-3xl font-bold tracking-tight">
+                            My Go-Bag
+                        </h1>
+                        <p className="text-sm text-white/70">
+                            {packedCount} of {items.data.length} items packed
+                        </p>
+                    </div>
+                </div>
+                <div
+                    className="mt-5 h-2.5 overflow-hidden rounded-full bg-white/10"
+                    role="progressbar"
+                    aria-valuenow={packedPct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label="Packed items"
+                >
+                    <div
+                        className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-400 transition-all"
+                        style={{ width: `${packedPct}%` }}
+                    />
+                </div>
+            </div>
+
+            {/* Add / edit form */}
+            <form
+                onSubmit={saveItem}
+                className="glass mb-5 flex flex-wrap gap-2 p-4 sm:p-5"
+            >
                 <Input
-                    className="flex-1"
+                    className="glass-input min-w-40 flex-1"
                     placeholder="Item name"
                     value={form.data.item_name}
                     onChange={(e) => form.setData('item_name', e.target.value)}
                 />
                 <Input
-                    className="w-40"
+                    className="glass-input w-40"
                     placeholder="Category"
                     value={form.data.category}
                     onChange={(e) => form.setData('category', e.target.value)}
                 />
                 <Input
-                    className="w-24"
+                    className="glass-input w-24"
                     type="number"
                     min={1}
                     aria-label="Quantity"
@@ -85,81 +123,125 @@ export default function GoBag({ items }: Props) {
                         form.setData('quantity', Number(e.target.value))
                     }
                 />
-                <Button type="submit" disabled={form.processing}>
+                <Button
+                    type="submit"
+                    disabled={form.processing}
+                    className="bg-amber-400 text-slate-900 hover:bg-amber-300"
+                >
                     {editingId === null ? 'Add' : 'Save'}
                 </Button>
                 {editingId !== null && (
-                    <Button type="button" variant="outline" onClick={stopEdit}>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="glass-btn"
+                        onClick={stopEdit}
+                    >
                         Cancel
                     </Button>
                 )}
             </form>
             {Object.values(form.errors).map((error) => (
-                <p key={error} className="text-sm text-red-500">
+                <p key={error} className="mb-2 text-sm text-red-300">
                     {error}
                 </p>
             ))}
 
-            <div className="mb-2 flex gap-2">
+            {/* Filter pills */}
+            <div className="mb-3 flex gap-2">
                 {['All', 'Packed', 'Not packed'].map((option) => (
-                    <Button
+                    <button
                         key={option}
-                        size="sm"
-                        variant={filter === option ? 'default' : 'outline'}
+                        type="button"
                         onClick={() => setFilter(option)}
+                        className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                            filter === option
+                                ? 'bg-amber-400 text-slate-900'
+                                : 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
+                        }`}
                     >
                         {option}
-                    </Button>
+                    </button>
                 ))}
             </div>
 
-            {shownItems.length === 0 && <p>No items to show.</p>}
-            {shownItems.map((item) => (
-                <div key={item.id} className="flex items-center gap-3 py-2">
-                    <input
-                        type="checkbox"
-                        aria-label={`Packed: ${item.item_name}`}
-                        checked={item.is_packed}
-                        onChange={() =>
-                            router.patch(
-                                `/go-bag/${item.id}`,
-                                { is_packed: !item.is_packed },
-                                { preserveScroll: true },
-                            )
-                        }
-                    />
-                    <span className="flex-1">
-                        {item.item_name} ({item.quantity}) - {item.category}
-                    </span>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => startEdit(item)}
+            {/* Items */}
+            <div className="flex flex-col gap-2">
+                {shownItems.length === 0 && (
+                    <p className="glass-soft px-4 py-6 text-center text-white/70">
+                        No items to show.
+                    </p>
+                )}
+                {shownItems.map((item) => (
+                    <div
+                        key={item.id}
+                        className="glass-soft flex flex-wrap items-center gap-3 px-4 py-3"
                     >
-                        Edit
-                    </Button>
-                    <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() =>
-                            router.delete(`/go-bag/${item.id}`, {
-                                preserveScroll: true,
-                                onSuccess: () =>
-                                    editingId === item.id && stopEdit(),
-                            })
-                        }
-                    >
-                        Delete
-                    </Button>
-                </div>
-            ))}
+                        <input
+                            type="checkbox"
+                            className="size-5"
+                            aria-label={`Packed: ${item.item_name}`}
+                            checked={item.is_packed}
+                            onChange={() =>
+                                router.patch(
+                                    `/go-bag/${item.id}`,
+                                    { is_packed: !item.is_packed },
+                                    { preserveScroll: true },
+                                )
+                            }
+                        />
+                        <span
+                            className={`min-w-0 flex-1 ${item.is_packed ? 'text-white/50 line-through' : ''}`}
+                        >
+                            {item.item_name}
+                            <span className="ml-1 text-white/60">
+                                ({item.quantity})
+                            </span>
+                            <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/70">
+                                {item.category}
+                            </span>
+                        </span>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            className="glass-btn"
+                            onClick={() => startEdit(item)}
+                        >
+                            <Pencil /> Edit
+                        </Button>
+                        <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() =>
+                                router.delete(`/go-bag/${item.id}`, {
+                                    preserveScroll: true,
+                                    onSuccess: () =>
+                                        editingId === item.id && stopEdit(),
+                                })
+                            }
+                        >
+                            <Trash2 /> Delete
+                        </Button>
+                    </div>
+                ))}
+            </div>
 
-            <div className="mt-4 flex gap-4">
+            <div className="mt-5 flex gap-4 text-sm font-semibold">
                 {items.prev_page_url && (
-                    <Link href={items.prev_page_url}>Previous</Link>
+                    <Link
+                        href={items.prev_page_url}
+                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                    >
+                        Previous
+                    </Link>
                 )}
                 {items.next_page_url && (
-                    <Link href={items.next_page_url}>Next</Link>
+                    <Link
+                        href={items.next_page_url}
+                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                    >
+                        Next
+                    </Link>
                 )}
             </div>
         </div>

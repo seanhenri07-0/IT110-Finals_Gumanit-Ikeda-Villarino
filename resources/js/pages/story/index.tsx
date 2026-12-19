@@ -1,8 +1,16 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import {
+    ArrowRight,
+    Backpack,
+    ExternalLink,
+    Droplets,
+    MapPin,
+    Thermometer,
+    Wind,
+} from 'lucide-react';
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import LocationsMap from '@/components/locations-map';
-
 
 interface StoryProps {
     location: {
@@ -57,22 +65,19 @@ function Section({
     children: ReactNode;
 }) {
     return (
-        <section
-            id={id}
-            className="scroll-mt-4 rounded-3xl border border-border bg-card p-6 sm:p-8"
-        >
-            <div className="mb-5 flex items-center gap-4">
+        <section id={id} className="glass scroll-mt-24 p-6 sm:p-8">
+            <div className="mb-6 flex items-center gap-4">
                 <span
-                    className={`flex size-11 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-bold ${badge}`}
+                    className={`flex size-12 shrink-0 items-center justify-center rounded-2xl font-display text-xl font-bold shadow-lg ${badge}`}
                     aria-hidden="true"
                 >
                     {step}
                 </span>
                 <div>
-                    <h2 className="font-display text-2xl font-bold tracking-tight">
+                    <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                         {title}
                     </h2>
-                    <p className="text-sm text-muted-foreground">{lead}</p>
+                    <p className="text-sm text-white/70">{lead}</p>
                 </div>
             </div>
             {children}
@@ -82,38 +87,65 @@ function Section({
 
 const Transition = ({ text }: { text: string }) => (
     <div className="flex flex-col items-center gap-2 py-1" aria-hidden="false">
-        <span className="h-6 w-px bg-border" aria-hidden="true" />
-        <p className="rounded-full bg-secondary px-4 py-2 text-center text-sm font-medium text-muted-foreground italic">
+        <span className="h-6 w-px bg-white/25" aria-hidden="true" />
+        <p className="rounded-full border border-white/15 bg-white/10 px-5 py-2 text-center text-sm font-medium text-white/80 italic backdrop-blur-md">
             {text}
         </p>
-        <span className="h-6 w-px bg-border" aria-hidden="true" />
+        <span className="h-6 w-px bg-white/25" aria-hidden="true" />
     </div>
 );
 
-function Steps({ items }: { items: string[] }) {
+function Steps({ items, dot }: { items: string[]; dot: string }) {
     return (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-2.5">
             {items.map((text, i) => (
                 <li
                     key={text}
-                    className="flex items-start gap-3 rounded-2xl bg-muted px-4 py-3"
+                    className="glass-soft flex items-start gap-3 px-4 py-3.5"
                 >
-                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-semibold text-navy-foreground">
+                    <span
+                        className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${dot}`}
+                    >
                         {i + 1}
                     </span>
-                    <span className="text-sm leading-relaxed">{text}</span>
+                    <span className="text-sm leading-relaxed text-white/90">
+                        {text}
+                    </span>
                 </li>
             ))}
         </ul>
     );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({
+    label,
+    value,
+    icon,
+}: {
+    label: string;
+    value: string;
+    icon: ReactNode;
+}) {
     return (
-        <div className="flex-1 rounded-2xl bg-navy px-4 py-3 text-navy-foreground">
-            <p className="text-xs text-white/70">{label}</p>
-            <p className="mt-1 font-display text-2xl font-bold">{value}</p>
+        <div className="glass-soft flex flex-1 basis-40 items-center gap-4 px-5 py-4">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+                {icon}
+            </span>
+            <div>
+                <p className="text-xs tracking-wide text-white/60 uppercase">
+                    {label}
+                </p>
+                <p className="font-display text-2xl font-bold">{value}</p>
+            </div>
         </div>
+    );
+}
+
+function Notice({ children }: { children: ReactNode }) {
+    return (
+        <p className="rounded-2xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm font-medium text-amber-100">
+            {children}
+        </p>
     );
 }
 
@@ -124,7 +156,7 @@ export default function Story({
     savedLocations,
 }: StoryProps) {
     const page = usePage();
-        const mapPoints = useMemo(
+    const mapPoints = useMemo(
         () => [
             {
                 id: 'current',
@@ -146,20 +178,23 @@ export default function Story({
     );
 
     return (
-       <div className="min-h-screen scroll-smooth bg-transparent">
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 md:p-8">
+        <div className="min-h-screen scroll-smooth bg-transparent text-white">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-8">
                 <Head title="Before, During and After a Typhoon" />
 
-                {/* Hero */}
-                <header className="flex flex-col gap-5 rounded-3xl bg-navy p-8 text-navy-foreground">
-                    <nav
-                        aria-label="Account navigation"
-                        className="flex justify-end gap-3"
-                    >
+                {/* Top bar */}
+                <nav
+                    aria-label="Account navigation"
+                    className="flex items-center justify-between"
+                >
+                    <span className="font-display text-lg font-bold tracking-tight">
+                        Sino Ang Bagyo
+                    </span>
+                    <div className="flex gap-2">
                         {page.props.auth.user ? (
                             <Link
                                 href="/go-bag"
-                                className="rounded-full bg-navy-muted px-4 py-2 text-sm font-semibold hover:bg-sidebar-primary"
+                                className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white/20"
                             >
                                 My Go-Bag
                             </Link>
@@ -167,30 +202,45 @@ export default function Story({
                             <>
                                 <Link
                                     href="/login"
-                                    className="rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:bg-navy-muted"
+                                    className="rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/10"
                                 >
                                     Log in
                                 </Link>
                                 <Link
                                     href="/register"
-                                    className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-white/80"
+                                    className="rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-amber-300"
                                 >
                                     Register
                                 </Link>
                             </>
                         )}
-                    </nav>
+                    </div>
+                </nav>
 
-                    <div>
-                        <p className="text-sm font-medium text-white/70">
-                            {location.name}
-                        </p>
+                {/* Hero + map */}
+                <div className="grid gap-5 lg:grid-cols-5">
+                    <header className="glass flex flex-col justify-between gap-6 p-8 lg:col-span-3">
+                        <div>
+                            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white/90">
+                                <MapPin className="size-4 text-amber-300" />
+                                {location.name}
+                            </p>
+
+                            <h1 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+                                Sino Ang Bagyo
+                            </h1>
+
+                            <p className="mt-3 max-w-md text-base text-white/80">
+                                When a typhoon is coming, is your family ready?
+                                Prepare, stay safe and recover.
+                            </p>
+                        </div>
 
                         {page.props.auth.user && (
-                            <div className="mt-3">
+                            <div>
                                 <label
                                     htmlFor="location-selector"
-                                    className="mb-1 block text-sm font-medium text-white/80"
+                                    className="mb-1.5 block text-sm font-medium text-white/80"
                                 >
                                     Monitor another location
                                 </label>
@@ -209,7 +259,7 @@ export default function Story({
                                             );
                                         }
                                     }}
-                                    className="w-full max-w-sm rounded-lg border border-white/30 bg-white px-3 py-2 text-sm text-gray-900"
+                                    className="w-full max-w-sm rounded-xl border border-white/25 bg-white/10 px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-amber-300/60 focus:outline-none [&>option]:text-gray-900"
                                     size={1}
                                 >
                                     <option value="default">
@@ -230,46 +280,40 @@ export default function Story({
                                 </select>
 
                                 {savedLocations.length === 0 && (
-                                    <p className="mt-1 text-xs text-white/70">
+                                    <p className="mt-1.5 text-xs text-white/60">
                                         Save a location first to monitor its
                                         weather and river conditions.
                                     </p>
                                 )}
                             </div>
                         )}
+                    </header>
 
-                        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight">
-                            Sino Ang Bagyo
-                        </h1>
-
-                        <p className="mt-3 max-w-xl text-base text-white/85">
-                            When a typhoon is coming, is your family ready?
-                            Prepare, stay safe and recover.
-                        </p>
+                    {/* Map */}
+                    <div className="glass overflow-hidden p-2 lg:col-span-2">
+                        <LocationsMap points={mapPoints} />
                     </div>
+                </div>
 
-                    <nav
-                        aria-label="Typhoon stages"
-                        className="flex flex-wrap gap-2"
-                    >
-                        {[
-                            ['#before', 'Before'],
-                            ['#during', 'During'],
-                            ['#after', 'After'],
-                        ].map(([href, label]) => (
-                            <a
-                                key={href}
-                                href={href}
-                                className="inline-flex min-h-11 items-center rounded-full bg-navy-muted px-5 text-sm font-semibold transition-colors hover:bg-sidebar-primary hover:text-sidebar-primary-foreground"
-                            >
-                                {label}
-                            </a>
-                        ))}
-                    </nav>
-                </header>
-
-                                {/* Map */}
-                <LocationsMap points={mapPoints} />
+                {/* Sticky stage navigation */}
+                <nav
+                    aria-label="Typhoon stages"
+                    className="sticky top-3 z-20 mx-auto flex w-full max-w-md gap-1.5 rounded-full border border-white/15 bg-slate-950/60 p-1.5 shadow-xl shadow-black/30 backdrop-blur-xl"
+                >
+                    {[
+                        ['#before', 'Before'],
+                        ['#during', 'During'],
+                        ['#after', 'After'],
+                    ].map(([href, label]) => (
+                        <a
+                            key={href}
+                            href={href}
+                            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full text-sm font-semibold text-white/80 transition-colors hover:bg-amber-400 hover:text-slate-900"
+                        >
+                            {label}
+                        </a>
+                    ))}
+                </nav>
 
                 {/* Before */}
                 <Section
@@ -277,41 +321,41 @@ export default function Story({
                     step={1}
                     title="Before: Get ready"
                     lead={`The coming days in ${location.name}.`}
-                    badge="bg-primary text-primary-foreground"
+                    badge="bg-sky-400 text-slate-900 shadow-sky-500/30"
                 >
                     {forecast ? (
                         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                             {forecast.time.map((date, i) => (
                                 <div
                                     key={date}
-                                    className="flex flex-col gap-1 rounded-2xl bg-muted p-4"
+                                    className="glass-soft flex flex-col gap-1.5 p-4"
                                 >
-                                    <p className="text-sm font-semibold">
+                                    <p className="text-sm font-semibold text-white/80">
                                         {day(date)}
                                     </p>
-                                    <p className="font-display text-xl font-bold">
+                                    <p className="font-display text-2xl font-bold">
                                         {forecast.temperature_2m_max[i]}°
-                                        <span className="ml-1 text-sm font-medium text-muted-foreground">
+                                        <span className="ml-1.5 text-sm font-medium text-white/50">
                                             {forecast.temperature_2m_min[i]}°
                                         </span>
                                     </p>
-                                    <p className="text-xs font-semibold text-accent-foreground">
-                                        Rain: {forecast.precipitation_sum[i]} mm
+                                    <p className="flex items-center gap-1.5 text-xs font-semibold text-sky-200">
+                                        <Droplets className="size-3.5" />
+                                        {forecast.precipitation_sum[i]} mm
                                     </p>
                                 </div>
                             ))}
                         </div>
                     ) : (
-                        <p className="rounded-2xl bg-warning px-4 py-3 text-sm font-medium text-warning-foreground">
+                        <Notice>
                             The forecast is unavailable right now. Check PAGASA
                             for updates.
-                        </p>
+                        </Notice>
                     )}
-                    <Link
-                        href="/go-bag"
-                        className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-primary px-6 font-semibold text-primary-foreground hover:opacity-90"
-                    >
+                    <Link href="/go-bag" className="btn-sun mt-6">
+                        <Backpack className="size-5" />
                         Pack your Go-Bag
+                        <ArrowRight className="size-4" />
                     </Link>
                 </Section>
 
@@ -323,29 +367,33 @@ export default function Story({
                     step={2}
                     title="During: Stay safe"
                     lead="Current conditions and what to do."
-                    badge="bg-warning-solid text-white"
+                    badge="bg-amber-400 text-slate-900 shadow-amber-500/30"
                 >
                     {now ? (
-                        <div className="mb-5 flex flex-wrap gap-3">
+                        <div className="mb-6 flex flex-wrap gap-3">
                             <Stat
                                 label="Temperature"
                                 value={`${now.temperature_2m}°C`}
+                                icon={<Thermometer className="size-5" />}
                             />
                             <Stat
                                 label="Rain"
                                 value={`${now.precipitation} mm`}
+                                icon={<Droplets className="size-5" />}
                             />
                             <Stat
                                 label="Wind"
                                 value={`${now.wind_speed_10m} km/h`}
+                                icon={<Wind className="size-5" />}
                             />
                         </div>
                     ) : (
-                        <p className="mb-5 rounded-2xl bg-warning px-4 py-3 text-sm font-medium text-warning-foreground">
-                            Current weather is unavailable.
-                        </p>
+                        <div className="mb-6">
+                            <Notice>Current weather is unavailable.</Notice>
+                        </div>
                     )}
                     <Steps
+                        dot="bg-amber-400 text-slate-900"
                         items={[
                             'Stay indoors and away from windows.',
                             'Do not walk or drive through floodwater.',
@@ -357,9 +405,10 @@ export default function Story({
                         href="https://www.pagasa.dost.gov.ph"
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-5 inline-flex min-h-12 items-center rounded-xl border border-input px-6 font-semibold hover:bg-accent"
+                        className="btn-ghost-glass mt-6"
                     >
                         Official warnings from PAGASA
+                        <ExternalLink className="size-4" />
                     </a>
                 </Section>
 
@@ -371,14 +420,14 @@ export default function Story({
                     step={3}
                     title="After: Recover"
                     lead="Watch the river and check your home."
-                    badge="bg-emerald-700 text-white"
+                    badge="bg-emerald-400 text-slate-900 shadow-emerald-500/30"
                 >
                     {flood?.daily ? (
-                        <div className="mb-5">
-                            <p className="mb-3 text-sm font-semibold">
+                        <div className="mb-6">
+                            <p className="mb-3 text-sm font-semibold text-white/90">
                                 Estimated nearby river flow (m³/s)
                             </p>
-                            <ul className="flex flex-col gap-3">
+                            <ul className="glass-soft flex flex-col gap-3 p-4 hover:bg-white/[0.06]">
                                 {flood.daily.time.map((date, i) => {
                                     const value = discharge[i];
                                     const pct =
@@ -392,12 +441,12 @@ export default function Story({
                                             key={date}
                                             className="flex items-center gap-3 text-sm"
                                         >
-                                            <span className="w-24 shrink-0 font-medium">
+                                            <span className="w-24 shrink-0 font-medium text-white/80">
                                                 {day(date)}
                                             </span>
-                                            <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-secondary">
+                                            <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
                                                 <span
-                                                    className="block h-2.5 rounded-full bg-primary"
+                                                    className="block h-2.5 rounded-full bg-gradient-to-r from-sky-400 to-emerald-300"
                                                     style={{
                                                         width: `${pct}%`,
                                                     }}
@@ -410,17 +459,18 @@ export default function Story({
                                     );
                                 })}
                             </ul>
-                            <p className="mt-3 text-xs text-muted-foreground">
+                            <p className="mt-3 text-xs text-white/60">
                                 This is an estimate, not an official flood
                                 warning.
                             </p>
                         </div>
                     ) : (
-                        <p className="mb-5 rounded-2xl bg-warning px-4 py-3 text-sm font-medium text-warning-foreground">
-                            River data is unavailable right now.
-                        </p>
+                        <div className="mb-6">
+                            <Notice>River data is unavailable right now.</Notice>
+                        </div>
                     )}
                     <Steps
+                        dot="bg-emerald-400 text-slate-900"
                         items={[
                             'Wait for officials to say it is safe to return.',
                             'Stay away from fallen power lines.',
@@ -429,12 +479,12 @@ export default function Story({
                     />
                 </Section>
 
-                <footer className="py-4 text-center text-sm text-muted-foreground">
+                <footer className="py-4 text-center text-sm text-white/60">
                     <a
                         href="https://open-meteo.com/"
                         target="_blank"
                         rel="noreferrer"
-                        className="underline"
+                        className="underline hover:text-white"
                     >
                         Weather data by Open-Meteo.com
                     </a>

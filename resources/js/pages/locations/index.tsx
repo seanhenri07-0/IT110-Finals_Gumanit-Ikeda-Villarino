@@ -1,4 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
+import { MapPin, Plus, Search, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import LocationsMap from '@/components/locations-map';
@@ -67,7 +68,7 @@ export default function Locations({ locations }: Props) {
         }
     };
 
-        const points = useMemo<MapPoint[]>(
+    const points = useMemo<MapPoint[]>(
         () => [
             ...locations.data.map((location) => ({
                 id: location.id,
@@ -100,65 +101,133 @@ export default function Locations({ locations }: Props) {
     };
 
     return (
-        <div className="max-w-2xl p-6">
+        <div className="mx-auto w-full max-w-3xl p-4 text-white md:p-8">
             <Head title="Locations" />
-            <h1 className="mb-4 text-2xl font-bold">My Locations</h1>
 
-            <form onSubmit={search} className="mb-4 flex gap-2">
-                <Input
-                    aria-label="Search a city or municipality"
-                    placeholder="Search a city or municipality"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                />
-                <Button type="submit" disabled={searching}>
-                    {searching ? 'Searching...' : 'Search'}
-                </Button>
-            </form>
-            {message && <p className="mb-4 text-sm">{message}</p>}
-
-                        <LocationsMap points={points} />
-
-            {results.map((place) => (
-                <div key={place.id} className="flex items-center gap-3 py-2">
-                    <span className="flex-1">
-                        {place.name}
-                        {place.admin1 ? `, ${place.admin1}` : ''}
+            {/* Header + search */}
+            <div className="glass mb-5 p-6 sm:p-8">
+                <div className="mb-5 flex items-center gap-4">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-sky-400 text-slate-900 shadow-lg shadow-sky-500/30">
+                        <MapPin className="size-6" />
                     </span>
-                    <Button size="sm" onClick={() => save(place)}>
-                        Save
-                    </Button>
+                    <div>
+                        <h1 className="font-display text-3xl font-bold tracking-tight">
+                            My Locations
+                        </h1>
+                        <p className="text-sm text-white/70">
+                            Save places to monitor their weather and river
+                            conditions.
+                        </p>
+                    </div>
                 </div>
-            ))}
 
-            <h2 className="mt-6 mb-2 text-xl font-semibold">Saved</h2>
-            {locations.data.length === 0 && <p>No saved locations yet.</p>}
-            {locations.data.map((location) => (
-                <div key={location.id} className="flex items-center gap-3 py-2">
-                    <span className="flex-1">
-                        {location.place_name} ({location.latitude},{' '}
-                        {location.longitude})
-                    </span>
+                <form onSubmit={search} className="flex gap-2">
+                    <Input
+                        className="glass-input"
+                        aria-label="Search a city or municipality"
+                        placeholder="Search a city or municipality"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
                     <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() =>
-                            router.delete(`/locations/${location.id}`, {
-                                preserveScroll: true,
-                            })
-                        }
+                        type="submit"
+                        disabled={searching}
+                        className="bg-amber-400 text-slate-900 hover:bg-amber-300"
                     >
-                        Delete
+                        <Search />
+                        {searching ? 'Searching...' : 'Search'}
                     </Button>
-                </div>
-            ))}
+                </form>
+                {message && (
+                    <p className="mt-3 text-sm text-amber-200">{message}</p>
+                )}
+            </div>
 
-            <div className="mt-4 flex gap-4">
+            {/* Map */}
+            <div className="glass mb-5 overflow-hidden p-2">
+                <LocationsMap points={points} />
+            </div>
+
+            {/* Search results */}
+            {results.length > 0 && (
+                <div className="glass mb-5 flex flex-col gap-2 p-4 sm:p-5">
+                    <h2 className="px-1 text-sm font-semibold tracking-wide text-white/70 uppercase">
+                        Search results
+                    </h2>
+                    {results.map((place) => (
+                        <div
+                            key={place.id}
+                            className="glass-soft flex items-center gap-3 px-4 py-3"
+                        >
+                            <span className="flex-1">
+                                {place.name}
+                                {place.admin1 ? `, ${place.admin1}` : ''}
+                            </span>
+                            <Button
+                                size="sm"
+                                className="bg-amber-400 text-slate-900 hover:bg-amber-300"
+                                onClick={() => save(place)}
+                            >
+                                <Plus /> Save
+                            </Button>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {/* Saved */}
+            <div className="glass flex flex-col gap-2 p-4 sm:p-5">
+                <h2 className="px-1 font-display text-xl font-semibold">
+                    Saved
+                </h2>
+                {locations.data.length === 0 && (
+                    <p className="glass-soft px-4 py-6 text-center text-white/70">
+                        No saved locations yet.
+                    </p>
+                )}
+                {locations.data.map((location) => (
+                    <div
+                        key={location.id}
+                        className="glass-soft flex items-center gap-3 px-4 py-3"
+                    >
+                        <MapPin className="size-4 shrink-0 text-amber-300" />
+                        <span className="min-w-0 flex-1">
+                            {location.place_name}
+                            <span className="ml-2 text-xs text-white/50">
+                                ({location.latitude}, {location.longitude})
+                            </span>
+                        </span>
+                        <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() =>
+                                router.delete(`/locations/${location.id}`, {
+                                    preserveScroll: true,
+                                })
+                            }
+                        >
+                            <Trash2 /> Delete
+                        </Button>
+                    </div>
+                ))}
+            </div>
+
+            <div className="mt-5 flex gap-4 text-sm font-semibold">
                 {locations.prev_page_url && (
-                    <Link href={locations.prev_page_url}>Previous</Link>
+                    <Link
+                        href={locations.prev_page_url}
+                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                    >
+                        Previous
+                    </Link>
                 )}
                 {locations.next_page_url && (
-                    <Link href={locations.next_page_url}>Next</Link>
+                    <Link
+                        href={locations.next_page_url}
+                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                    >
+                        Next
+                    </Link>
                 )}
             </div>
         </div>
