@@ -77,7 +77,7 @@ function Section({
                     <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                         {title}
                     </h2>
-                    <p className="text-sm text-white/70">{lead}</p>
+                    <p className="text-sm text-glass-fg/70">{lead}</p>
                 </div>
             </div>
             {children}
@@ -87,11 +87,11 @@ function Section({
 
 const Transition = ({ text }: { text: string }) => (
     <div className="flex flex-col items-center gap-2 py-1" aria-hidden="false">
-        <span className="h-6 w-px bg-white/25" aria-hidden="true" />
-        <p className="rounded-full border border-white/15 bg-white/10 px-5 py-2 text-center text-sm font-medium text-white/80 italic backdrop-blur-md">
+        <span className="h-6 w-px bg-glass-fg/25" aria-hidden="true" />
+        <p className="rounded-full border border-glass-fg/15 bg-glass-fg/10 px-5 py-2 text-center text-sm font-medium text-glass-fg/80 italic backdrop-blur-md">
             {text}
         </p>
-        <span className="h-6 w-px bg-white/25" aria-hidden="true" />
+        <span className="h-6 w-px bg-glass-fg/25" aria-hidden="true" />
     </div>
 );
 
@@ -108,7 +108,7 @@ function Steps({ items, dot }: { items: string[]; dot: string }) {
                     >
                         {i + 1}
                     </span>
-                    <span className="text-sm leading-relaxed text-white/90">
+                    <span className="text-sm leading-relaxed text-glass-fg/90">
                         {text}
                     </span>
                 </li>
@@ -128,11 +128,11 @@ function Stat({
 }) {
     return (
         <div className="glass-soft flex flex-1 basis-40 items-center gap-4 px-5 py-4">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-600 dark:text-amber-300">
                 {icon}
             </span>
             <div>
-                <p className="text-xs tracking-wide text-white/60 uppercase">
+                <p className="text-xs tracking-wide text-glass-fg/60 uppercase">
                     {label}
                 </p>
                 <p className="font-display text-2xl font-bold">{value}</p>
@@ -143,7 +143,7 @@ function Stat({
 
 function Notice({ children }: { children: ReactNode }) {
     return (
-        <p className="rounded-2xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm font-medium text-amber-100">
+        <p className="rounded-2xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm font-medium text-amber-900 dark:text-amber-100">
             {children}
         </p>
     );
@@ -178,7 +178,7 @@ export default function Story({
     );
 
     return (
-        <div className="min-h-screen scroll-smooth bg-slate-950/60 text-white backdrop-blur-sm dark:bg-transparent">
+        <div className="min-h-screen scroll-smooth bg-transparent text-glass-fg">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-8">
                 <Head title="Before, During and After a Typhoon" />
 
@@ -194,7 +194,7 @@ export default function Story({
                         {page.props.auth.user ? (
                             <Link
                                 href="/go-bag"
-                                className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white/20"
+                                className="rounded-full border border-glass-fg/20 bg-glass-fg/10 px-4 py-2 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-glass-fg/20"
                             >
                                 My Go-Bag
                             </Link>
@@ -202,7 +202,7 @@ export default function Story({
                             <>
                                 <Link
                                     href="/login"
-                                    className="rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/10"
+                                    className="rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:bg-glass-fg/10"
                                 >
                                     Log in
                                 </Link>
@@ -221,8 +221,8 @@ export default function Story({
                 <div className="grid gap-5 lg:grid-cols-5">
                     <header className="glass flex flex-col justify-between gap-6 p-8 lg:col-span-3">
                         <div>
-                            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white/90">
-                                <MapPin className="size-4 text-amber-300" />
+                            <p className="inline-flex items-center gap-1.5 rounded-full bg-glass-fg/10 px-3 py-1 text-sm font-medium text-glass-fg/90">
+                                <MapPin className="size-4 text-amber-600 dark:text-amber-300" />
                                 {location.name}
                             </p>
 
@@ -230,7 +230,7 @@ export default function Story({
                                 Sino Ang Bagyo
                             </h1>
 
-                            <p className="mt-3 max-w-md text-base text-white/80">
+                            <p className="mt-3 max-w-md text-base text-glass-fg/80">
                                 When a typhoon is coming, is your family ready?
                                 Prepare, stay safe and recover.
                             </p>
@@ -240,7 +240,7 @@ export default function Story({
                             <div>
                                 <label
                                     htmlFor="location-selector"
-                                    className="mb-1.5 block text-sm font-medium text-white/80"
+                                    className="mb-1.5 block text-sm font-medium text-glass-fg/80"
                                 >
                                     Monitor another location
                                 </label>
@@ -259,7 +259,7 @@ export default function Story({
                                             );
                                         }
                                     }}
-                                    className="w-full max-w-sm rounded-xl border border-white/25 bg-white/10 px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-amber-300/60 focus:outline-none [&>option]:text-gray-900"
+                                    className="w-full max-w-sm rounded-xl border border-glass-fg/25 bg-glass-fg/10 px-3 py-2.5 text-sm text-glass-fg focus:ring-2 focus:ring-amber-300/60 focus:outline-none [&>option]:text-gray-900"
                                     size={1}
                                 >
                                     <option value="default">
@@ -280,7 +280,7 @@ export default function Story({
                                 </select>
 
                                 {savedLocations.length === 0 && (
-                                    <p className="mt-1.5 text-xs text-white/60">
+                                    <p className="mt-1.5 text-xs text-glass-fg/60">
                                         Save a location first to monitor its
                                         weather and river conditions.
                                     </p>
@@ -298,7 +298,7 @@ export default function Story({
                 {/* Sticky stage navigation */}
                 <nav
                     aria-label="Typhoon stages"
-                    className="sticky top-3 z-20 mx-auto flex w-full max-w-md gap-1.5 rounded-full border border-white/15 bg-slate-950/60 p-1.5 shadow-xl shadow-black/30 backdrop-blur-xl"
+                    className="sticky top-3 z-20 mx-auto flex w-full max-w-md gap-1.5 rounded-full border border-glass-fg/15 bg-white/70 p-1.5 shadow-xl shadow-black/30 backdrop-blur-xl dark:bg-slate-950/60"
                 >
                     {[
                         ['#before', 'Before'],
@@ -308,7 +308,7 @@ export default function Story({
                         <a
                             key={href}
                             href={href}
-                            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full text-sm font-semibold text-white/80 transition-colors hover:bg-amber-400 hover:text-slate-900"
+                            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full text-sm font-semibold text-glass-fg/80 transition-colors hover:bg-amber-400 hover:text-slate-900"
                         >
                             {label}
                         </a>
@@ -330,16 +330,16 @@ export default function Story({
                                     key={date}
                                     className="glass-soft flex flex-col gap-1.5 p-4"
                                 >
-                                    <p className="text-sm font-semibold text-white/80">
+                                    <p className="text-sm font-semibold text-glass-fg/80">
                                         {day(date)}
                                     </p>
                                     <p className="font-display text-2xl font-bold">
                                         {forecast.temperature_2m_max[i]}°
-                                        <span className="ml-1.5 text-sm font-medium text-white/50">
+                                        <span className="ml-1.5 text-sm font-medium text-glass-fg/50">
                                             {forecast.temperature_2m_min[i]}°
                                         </span>
                                     </p>
-                                    <p className="flex items-center gap-1.5 text-xs font-semibold text-sky-200">
+                                    <p className="flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-200">
                                         <Droplets className="size-3.5" />
                                         {forecast.precipitation_sum[i]} mm
                                     </p>
@@ -424,10 +424,10 @@ export default function Story({
                 >
                     {flood?.daily ? (
                         <div className="mb-6">
-                            <p className="mb-3 text-sm font-semibold text-white/90">
+                            <p className="mb-3 text-sm font-semibold text-glass-fg/90">
                                 Estimated nearby river flow (m³/s)
                             </p>
-                            <ul className="glass-soft flex flex-col gap-3 p-4 hover:bg-white/[0.06]">
+                            <ul className="glass-soft flex flex-col gap-3 p-4 hover:bg-glass-fg/[0.06]">
                                 {flood.daily.time.map((date, i) => {
                                     const value = discharge[i];
                                     const pct =
@@ -441,10 +441,10 @@ export default function Story({
                                             key={date}
                                             className="flex items-center gap-3 text-sm"
                                         >
-                                            <span className="w-24 shrink-0 font-medium text-white/80">
+                                            <span className="w-24 shrink-0 font-medium text-glass-fg/80">
                                                 {day(date)}
                                             </span>
-                                            <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                                            <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-glass-fg/10">
                                                 <span
                                                     className="block h-2.5 rounded-full bg-gradient-to-r from-sky-400 to-emerald-300"
                                                     style={{
@@ -459,7 +459,7 @@ export default function Story({
                                     );
                                 })}
                             </ul>
-                            <p className="mt-3 text-xs text-white/60">
+                            <p className="mt-3 text-xs text-glass-fg/60">
                                 This is an estimate, not an official flood
                                 warning.
                             </p>
@@ -481,12 +481,12 @@ export default function Story({
                     />
                 </Section>
 
-                <footer className="py-4 text-center text-sm text-white/60">
+                <footer className="py-4 text-center text-sm text-glass-fg/60">
                     <a
                         href="https://open-meteo.com/"
                         target="_blank"
                         rel="noreferrer"
-                        className="underline hover:text-white"
+                        className="underline hover:text-glass-fg"
                     >
                         Weather data by Open-Meteo.com
                     </a>

@@ -63,7 +63,7 @@ export default function GoBag({ items }: Props) {
     };
 
     return (
-        <div className="mx-auto w-full max-w-3xl p-4 text-white md:p-8">
+        <div className="mx-auto w-full max-w-3xl p-4 text-glass-fg md:p-8">
             <Head title="Go-Bag" />
 
             {/* Header + progress */}
@@ -76,13 +76,13 @@ export default function GoBag({ items }: Props) {
                         <h1 className="font-display text-3xl font-bold tracking-tight">
                             My Go-Bag
                         </h1>
-                        <p className="text-sm text-white/70">
+                        <p className="text-sm text-glass-fg/70">
                             {packedCount} of {items.data.length} items packed
                         </p>
                     </div>
                 </div>
                 <div
-                    className="mt-5 h-2.5 overflow-hidden rounded-full bg-white/10"
+                    className="mt-5 h-2.5 overflow-hidden rounded-full bg-glass-fg/10"
                     role="progressbar"
                     aria-valuenow={packedPct}
                     aria-valuemin={0}
@@ -142,7 +142,10 @@ export default function GoBag({ items }: Props) {
                 )}
             </form>
             {Object.values(form.errors).map((error) => (
-                <p key={error} className="mb-2 text-sm text-red-300">
+                <p
+                    key={error}
+                    className="mb-2 text-sm text-red-600 dark:text-red-300"
+                >
                     {error}
                 </p>
             ))}
@@ -157,7 +160,7 @@ export default function GoBag({ items }: Props) {
                         className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                             filter === option
                                 ? 'bg-amber-400 text-slate-900'
-                                : 'border border-white/20 bg-white/10 text-white hover:bg-white/20'
+                                : 'border border-glass-fg/20 bg-glass-fg/10 text-glass-fg hover:bg-glass-fg/20'
                         }`}
                     >
                         {option}
@@ -168,7 +171,7 @@ export default function GoBag({ items }: Props) {
             {/* Items */}
             <div className="flex flex-col gap-2">
                 {shownItems.length === 0 && (
-                    <p className="glass-soft px-4 py-6 text-center text-white/70">
+                    <p className="glass-soft px-4 py-6 text-center text-glass-fg/70">
                         No items to show.
                     </p>
                 )}
@@ -191,13 +194,13 @@ export default function GoBag({ items }: Props) {
                             }
                         />
                         <span
-                            className={`min-w-0 flex-1 ${item.is_packed ? 'text-white/50 line-through' : ''}`}
+                            className={`min-w-0 flex-1 ${item.is_packed ? 'text-glass-fg/50 line-through' : ''}`}
                         >
                             {item.item_name}
-                            <span className="ml-1 text-white/60">
+                            <span className="ml-1 text-glass-fg/60">
                                 ({item.quantity})
                             </span>
-                            <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/70">
+                            <span className="ml-2 rounded-full bg-glass-fg/10 px-2 py-0.5 text-xs text-glass-fg/70">
                                 {item.category}
                             </span>
                         </span>
@@ -230,7 +233,7 @@ export default function GoBag({ items }: Props) {
                 {items.prev_page_url && (
                     <Link
                         href={items.prev_page_url}
-                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                        className="rounded-full bg-glass-fg/10 px-4 py-2 hover:bg-glass-fg/20"
                     >
                         Previous
                     </Link>
@@ -238,7 +241,7 @@ export default function GoBag({ items }: Props) {
                 {items.next_page_url && (
                     <Link
                         href={items.next_page_url}
-                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                        className="rounded-full bg-glass-fg/10 px-4 py-2 hover:bg-glass-fg/20"
                     >
                         Next
                     </Link>

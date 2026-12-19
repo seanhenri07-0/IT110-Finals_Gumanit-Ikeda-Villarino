@@ -238,3 +238,84 @@ body {
 [data-sidebar='sidebar'] {
     border-radius: 1.5rem;
 }
+
+:root {
+    --glass-fg: oklch(0.25 0.04 250);
+    --glass-bg: rgb(255 255 255 / 0.62);
+    --glass-border: rgb(255 255 255 / 0.85);
+    --glass-soft-bg: rgb(255 255 255 / 0.7);
+    --glass-soft-hover: rgb(255 255 255 / 0.9);
+    --glass-soft-border: rgb(30 60 110 / 0.12);
+    --glass-input-bg: rgb(255 255 255 / 0.85);
+    --glass-input-border: rgb(30 60 110 / 0.25);
+    --glass-shadow: rgb(20 50 100 / 0.15);
+}
+
+.dark {
+    --glass-fg: oklch(0.98 0.01 230);
+    --glass-bg: rgb(255 255 255 / 0.07);
+    --glass-border: rgb(255 255 255 / 0.1);
+    --glass-soft-bg: rgb(255 255 255 / 0.06);
+    --glass-soft-hover: rgb(255 255 255 / 0.11);
+    --glass-soft-border: rgb(255 255 255 / 0.1);
+    --glass-input-bg: rgb(255 255 255 / 0.1);
+    --glass-input-border: rgb(255 255 255 / 0.2);
+    --glass-shadow: rgb(0 0 0 / 0.25);
+}
+
+@theme inline {
+    --color-glass-fg: var(--glass-fg);
+}
+
+@layer components {
+    .glass {
+        @apply rounded-3xl border text-glass-fg shadow-xl backdrop-blur-xl;
+        background: var(--glass-bg);
+        border-color: var(--glass-border);
+        box-shadow: 0 10px 30px var(--glass-shadow);
+    }
+
+    .glass-soft {
+        @apply rounded-2xl border text-glass-fg transition-colors;
+        background: var(--glass-soft-bg);
+        border-color: var(--glass-soft-border);
+    }
+
+    .glass-soft:hover {
+        background: var(--glass-soft-hover);
+    }
+
+    .btn-sun {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 font-semibold text-slate-900 shadow-lg shadow-amber-500/20 transition hover:bg-amber-300;
+    }
+
+    .btn-ghost-glass {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-6 font-semibold text-glass-fg transition;
+        background: var(--glass-soft-bg);
+        border-color: var(--glass-input-border);
+    }
+
+    .btn-ghost-glass:hover {
+        background: var(--glass-soft-hover);
+    }
+}
+
+.glass-input {
+    background: var(--glass-input-bg) !important;
+    border-color: var(--glass-input-border) !important;
+    color: var(--glass-fg) !important;
+}
+
+.glass-input::placeholder {
+    color: color-mix(in oklab, var(--glass-fg) 55%, transparent) !important;
+}
+
+.glass-btn {
+    background: var(--glass-soft-bg) !important;
+    border-color: var(--glass-input-border) !important;
+    color: var(--glass-fg) !important;
+}
+
+.glass-btn:hover {
+    background: var(--glass-soft-hover) !important;
+}

@@ -101,7 +101,7 @@ export default function Locations({ locations }: Props) {
     };
 
     return (
-        <div className="mx-auto w-full max-w-3xl p-4 text-white md:p-8">
+        <div className="mx-auto w-full max-w-3xl p-4 text-glass-fg md:p-8">
             <Head title="Locations" />
 
             {/* Header + search */}
@@ -114,7 +114,7 @@ export default function Locations({ locations }: Props) {
                         <h1 className="font-display text-3xl font-bold tracking-tight">
                             My Locations
                         </h1>
-                        <p className="text-sm text-white/70">
+                        <p className="text-sm text-glass-fg/70">
                             Save places to monitor their weather and river
                             conditions.
                         </p>
@@ -139,7 +139,9 @@ export default function Locations({ locations }: Props) {
                     </Button>
                 </form>
                 {message && (
-                    <p className="mt-3 text-sm text-amber-200">{message}</p>
+                    <p className="mt-3 text-sm text-amber-800 dark:text-amber-200">
+                        {message}
+                    </p>
                 )}
             </div>
 
@@ -151,7 +153,7 @@ export default function Locations({ locations }: Props) {
             {/* Search results */}
             {results.length > 0 && (
                 <div className="glass mb-5 flex flex-col gap-2 p-4 sm:p-5">
-                    <h2 className="px-1 text-sm font-semibold tracking-wide text-white/70 uppercase">
+                    <h2 className="px-1 text-sm font-semibold tracking-wide text-glass-fg/70 uppercase">
                         Search results
                     </h2>
                     {results.map((place) => (
@@ -181,7 +183,7 @@ export default function Locations({ locations }: Props) {
                     Saved
                 </h2>
                 {locations.data.length === 0 && (
-                    <p className="glass-soft px-4 py-6 text-center text-white/70">
+                    <p className="glass-soft px-4 py-6 text-center text-glass-fg/70">
                         No saved locations yet.
                     </p>
                 )}
@@ -190,10 +192,10 @@ export default function Locations({ locations }: Props) {
                         key={location.id}
                         className="glass-soft flex items-center gap-3 px-4 py-3"
                     >
-                        <MapPin className="size-4 shrink-0 text-amber-300" />
+                        <MapPin className="size-4 shrink-0 text-amber-600 dark:text-amber-300" />
                         <span className="min-w-0 flex-1">
                             {location.place_name}
-                            <span className="ml-2 text-xs text-white/50">
+                            <span className="ml-2 text-xs text-glass-fg/50">
                                 ({location.latitude}, {location.longitude})
                             </span>
                         </span>
@@ -216,7 +218,7 @@ export default function Locations({ locations }: Props) {
                 {locations.prev_page_url && (
                     <Link
                         href={locations.prev_page_url}
-                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                        className="rounded-full bg-glass-fg/10 px-4 py-2 hover:bg-glass-fg/20"
                     >
                         Previous
                     </Link>
@@ -224,7 +226,7 @@ export default function Locations({ locations }: Props) {
                 {locations.next_page_url && (
                     <Link
                         href={locations.next_page_url}
-                        className="rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
+                        className="rounded-full bg-glass-fg/10 px-4 py-2 hover:bg-glass-fg/20"
                     >
                         Next
                     </Link>
