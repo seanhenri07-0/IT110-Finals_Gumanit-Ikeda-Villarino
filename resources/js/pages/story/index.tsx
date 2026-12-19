@@ -178,7 +178,7 @@ export default function Story({
     );
 
     return (
-        <div className="min-h-screen scroll-smooth bg-transparent text-white">
+        <div className="min-h-screen scroll-smooth bg-slate-950/60 text-white backdrop-blur-sm dark:bg-transparent">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-8">
                 <Head title="Before, During and After a Typhoon" />
 
