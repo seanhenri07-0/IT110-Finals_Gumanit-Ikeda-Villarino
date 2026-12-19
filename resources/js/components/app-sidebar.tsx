@@ -1,11 +1,5 @@
 import { Link } from '@inertiajs/react';
-import {
-    Backpack,
-    CloudSun,
-    House,
-    MapPin,
-    ShieldCheck,
-} from 'lucide-react';
+import { Backpack, CloudSun, House, MapPin, ShieldCheck } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -50,7 +44,7 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     return (
-      <Sidebar collapsible="icon" variant="inset">
+        <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader className="pt-4 pb-2">
                 <SidebarMenu>
                     <SidebarMenuItem>

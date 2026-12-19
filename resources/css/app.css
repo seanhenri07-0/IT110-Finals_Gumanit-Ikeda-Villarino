@@ -215,8 +215,8 @@ body {
 }
 
 .dark body {
-    background: #051525 url('../images/background.png') center / cover
-        no-repeat fixed !important;
+    background: #051525 url('../images/background.png') center / cover no-repeat
+        fixed !important;
 }
 
 [data-slot='sidebar-wrapper'],

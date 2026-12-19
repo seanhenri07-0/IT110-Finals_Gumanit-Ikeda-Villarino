@@ -11,7 +11,7 @@ export default function AuthSimpleLayout({
 
     return (
         <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-transparent p-6 md:p-10">
-            <div className="w-full max-w-md rounded-3xl border border-white/15 bg-white/40 dark:bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
+            <div className="w-full max-w-md rounded-3xl border border-white/15 bg-white/40 p-8 shadow-2xl backdrop-blur-xl dark:bg-white/10">
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col items-center gap-4">
                         <Link
