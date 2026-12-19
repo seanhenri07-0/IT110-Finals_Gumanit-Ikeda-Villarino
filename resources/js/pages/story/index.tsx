@@ -466,7 +466,9 @@ export default function Story({
                         </div>
                     ) : (
                         <div className="mb-6">
-                            <Notice>River data is unavailable right now.</Notice>
+                            <Notice>
+                                River data is unavailable right now.
+                            </Notice>
                         </div>
                     )}
                     <Steps
